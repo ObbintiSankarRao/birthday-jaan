@@ -1,0 +1,224 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+#bw{width:100%;min-height:700px;background:#0d0015;overflow:hidden;position:relative;font-family:'Lato',sans-serif}
+#bgCanvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0}
+.scene{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.scene.active{opacity:1;pointer-events:auto}
+.scene-title{font-family:'Playfair Display',serif;font-style:italic;font-size:38px;color:#fff;text-align:center;line-height:1.3;text-shadow:0 0 40px rgba(255,120,180,0.6)}
+.scene-sub{font-size:14px;letter-spacing:5px;text-transform:uppercase;color:rgba(255,180,220,0.8);margin-top:12px}
+.scene-msg{font-size:16px;color:rgba(255,220,240,0.9);text-align:center;max-width:380px;line-height:1.9;font-weight:300;margin-top:18px}
+.big-emoji{font-size:72px;margin-bottom:20px;animation:floatUp 3s ease-in-out infinite}
+@keyframes floatUp{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-14px) scale(1.06)}}
+.dots{display:flex;gap:10px;justify-content:center;margin-top:24px;z-index:10;position:relative}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,150,200,0.3);cursor:pointer;border:none;transition:background 0.3s}
+.dot.on{background:#ff80bf}
+.btn-next{margin-top:28px;background:rgba(255,100,170,0.2);border:1px solid rgba(255,130,190,0.5);color:#ffb3d9;font-size:13px;letter-spacing:3px;text-transform:uppercase;padding:12px 32px;border-radius:50px;cursor:pointer;transition:all 0.3s;font-family:'Lato',sans-serif}
+.btn-next:hover{background:rgba(255,100,170,0.4);color:#fff}
+.hearts-fall{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.petals-layer{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.final-glow{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,100,180,0.18),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:pulse2 3s ease-in-out infinite;z-index:1}
+@keyframes pulse2{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:0.7}50%{transform:translate(-50%,-50%) scale(1.3);opacity:1}}
+.typewriter{overflow:hidden;white-space:nowrap;border-right:2px solid #ff80bf;animation:typing 2.5s steps(40,end) forwards,blink 0.7s step-end infinite}
+@keyframes typing{from{width:0}to{width:100%}}
+@keyframes blink{0%,100%{border-color:#ff80bf}50%{border-color:transparent}}
+.wish-pill{display:inline-block;background:rgba(255,100,180,0.15);border:1px solid rgba(255,130,200,0.4);border-radius:50px;padding:8px 22px;font-size:13px;color:#ffb3d9;margin:6px;animation:popIn 0.5s ease forwards;opacity:0}
+@keyframes popIn{to{opacity:1;transform:scale(1)}from{opacity:0;transform:scale(0.8)}}
+.progress-bar{position:absolute;bottom:0;left:0;height:3px;background:rgba(255,120,180,0.5);z-index:10;transition:width 0.1s linear}
+</style>
+
+<div id="bw">
+  <canvas id="bgCanvas"></canvas>
+  <div class="final-glow" id="glow" style="display:none"></div>
+
+  <div class="scene active" id="s0">
+    <div class="big-emoji">💖</div>
+    <div class="scene-title typewriter" style="display:inline-block">Happy Birthday,<br>My Love</div>
+    <div class="scene-sub" style="margin-top:16px">a story just for you</div>
+    <button class="btn-next" onclick="nextScene()">Begin &rarr;</button>
+  </div>
+
+  <div class="scene" id="s1">
+    <div class="big-emoji">🌸</div>
+    <div class="scene-title">You walked in<br>and changed everything</div>
+    <div class="scene-msg">The moment I found you, the world became warmer, softer, and full of colour. You are my favourite surprise.</div>
+    <button class="btn-next" onclick="nextScene()">Next &rarr;</button>
+  </div>
+
+  <div class="scene" id="s2">
+    <div class="big-emoji">🌙</div>
+    <div class="scene-title">Every day with you<br>is a gift</div>
+    <div class="scene-msg">Your laugh is my favourite sound. Your smile, my favourite sight. Loving you is the easiest, most beautiful thing I've ever done.</div>
+    <button class="btn-next" onclick="nextScene()">Next &rarr;</button>
+  </div>
+
+  <div class="scene" id="s3">
+    <div class="big-emoji">✨</div>
+    <div class="scene-title">You deserve<br>the whole universe</div>
+    <div class="scene-msg">On your special day, I wish you all the joy, magic, and wonder that you bring into my life — multiplied by infinity.</div>
+    <button class="btn-next" onclick="nextScene()">Next &rarr;</button>
+  </div>
+
+  <div class="scene" id="s4">
+    <div class="big-emoji">🎂</div>
+    <div class="scene-title">Happy Birthday,<br>my forever person</div>
+    <div style="margin-top:16px;text-align:center">
+      <span class="wish-pill" style="animation-delay:0.3s">Joy always</span>
+      <span class="wish-pill" style="animation-delay:0.6s">Endless love</span>
+      <span class="wish-pill" style="animation-delay:0.9s">Magic every day</span>
+      <span class="wish-pill" style="animation-delay:1.2s">Dreams come true</span>
+    </div>
+    <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:20px;color:#ffb3d9;margin-top:24px">With all my heart, always 💌</div>
+    <button class="btn-next" onclick="restart()" style="margin-top:20px">Replay from start</button>
+  </div>
+
+  <div class="dots" id="dots" style="position:absolute;bottom:20px">
+    <button class="dot on" onclick="goScene(0)"></button>
+    <button class="dot" onclick="goScene(1)"></button>
+    <button class="dot" onclick="goScene(2)"></button>
+    <button class="dot" onclick="goScene(3)"></button>
+    <button class="dot" onclick="goScene(4)"></button>
+  </div>
+  <div class="progress-bar" id="pbar"></div>
+</div>
+
+<script>
+const TOTAL = 5;
+let cur = 0;
+let autoTimer = null;
+let startTime = null;
+const AUTO_DELAY = 8000;
+
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+let W, H;
+let particles = [];
+
+function resize() {
+  const root = document.getElementById('bw');
+  W = canvas.width = root.offsetWidth;
+  H = canvas.height = root.offsetHeight;
+}
+
+function randomPink() {
+  const c = [['#ff80bf','#ff99cc','#ffb3d9','#ff66b2'],['#c084fc','#e879f9','#d946ef','#a855f7'],['#fb7185','#f43f5e','#e11d48','#ff6b8a']];
+  const r = c[Math.floor(Math.random()*c.length)];
+  return r[Math.floor(Math.random()*r.length)];
+}
+
+function initParticles() {
+  particles = [];
+  for (let i=0;i<80;i++) {
+    particles.push({
+      x: Math.random()*W,
+      y: Math.random()*H,
+      r: Math.random()*2+0.5,
+      color: randomPink(),
+      speed: Math.random()*0.4+0.1,
+      drift: (Math.random()-0.5)*0.3,
+      twinkle: Math.random()*Math.PI*2,
+      twinkleSpeed: Math.random()*0.03+0.01,
+      type: Math.random()>0.7?'heart':'star'
+    });
+  }
+}
+
+function drawHeart(ctx, x, y, s, color) {
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.scale(s,s);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(0,-3);
+  ctx.bezierCurveTo(5,-8,10,-3,0,5);
+  ctx.bezierCurveTo(-10,-3,-5,-8,0,-3);
+  ctx.fill();
+  ctx.restore();
+}
+
+function animate() {
+  ctx.clearRect(0,0,W,H);
+  const t = Date.now()/1000;
+  particles.forEach(p => {
+    p.y -= p.speed;
+    p.x += p.drift;
+    p.twinkle += p.twinkleSpeed;
+    const alpha = 0.3 + 0.4*Math.abs(Math.sin(p.twinkle));
+    if (p.y < -20) { p.y = H+10; p.x = Math.random()*W; }
+    if (p.x < -10) p.x = W+10;
+    if (p.x > W+10) p.x = -10;
+    if (p.type==='heart') {
+      ctx.globalAlpha = alpha * 0.6;
+      drawHeart(ctx, p.x, p.y, p.r*0.8, p.color);
+    } else {
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  });
+  requestAnimationFrame(animate);
+}
+
+function goScene(n) {
+  document.getElementById('s'+cur).classList.remove('active');
+  cur = n;
+  document.getElementById('s'+cur).classList.add('active');
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===cur));
+  if (cur===4) { document.getElementById('glow').style.display='block'; launchFirework(); }
+  else document.getElementById('glow').style.display='none';
+  resetAuto();
+}
+
+function nextScene() {
+  if (cur < TOTAL-1) goScene(cur+1);
+}
+
+function restart() {
+  goScene(0);
+}
+
+function resetAuto() {
+  clearInterval(autoTimer);
+  startTime = Date.now();
+  if (cur < TOTAL-1) {
+    autoTimer = setInterval(()=>{
+      const elapsed = Date.now()-startTime;
+      const pct = Math.min(100, (elapsed/AUTO_DELAY)*100);
+      document.getElementById('pbar').style.width = pct+'%';
+      if (elapsed >= AUTO_DELAY) { nextScene(); }
+    }, 50);
+  } else {
+    document.getElementById('pbar').style.width = '100%';
+    clearInterval(autoTimer);
+  }
+}
+
+let fw = [];
+function launchFirework() {
+  const cx = W/2, cy = H/3;
+  for (let i=0;i<60;i++) {
+    const angle = (Math.PI*2/60)*i;
+    const speed = Math.random()*4+2;
+    fw.push({x:cx,y:cy,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:1,color:randomPink(),r:Math.random()*3+1});
+  }
+  animFW();
+}
+function animFW() {
+  if (!fw.length) return;
+  fw.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.12;p.life-=0.015;
+    ctx.globalAlpha=p.life*0.8;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+  });
+  fw=fw.filter(p=>p.life>0);
+  if(fw.length>0)requestAnimationFrame(animFW);
+}
+
+resize();
+window.addEventListener('resize',()=>{resize();initParticles();});
+initParticles();
+animate();
+resetAuto();
+</script>
